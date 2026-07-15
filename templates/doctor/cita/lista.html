@@ -128,7 +128,7 @@
                         </td>
                         <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
                             <div class="flex items-center gap-2">
-                                <a href="{% url 'doctor:cita_update' cita.pk %}" 
+                                <a href="{% url 'doctor:atencion_update' cita.pk %}" 
                                    class="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-blue-100 text-blue-700 hover:bg-blue-200 transition-colors duration-200">
                                     <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
@@ -176,8 +176,10 @@
 <script>
 function openDeleteModal(id, paciente) {
     const deleteForm = document.getElementById('deleteForm');
-    deleteForm.action = `{% url 'doctor:cita_delete' 0 %}`.replace('0', id);
-    document.getElementById('Description').textContent = `Cita de: ${paciente}`;
+    deleteForm.action = replace('0', id);
+    document.getElementById('Description').textContent = "Cita de:  ${paciente}";
+    document.getElementById('deleteModalTitle').textContent = `Eliminar Cita de ${paciente}`;
+    document.getElementById('deleteModal').dataset.citaId = id; 
     document.getElementById('deleteModal').classList.remove('hidden');
 }
 
@@ -185,4 +187,4 @@ function closeModal() {
     document.getElementById('deleteModal').classList.add('hidden');
 }
 </script>
-{% endblock %}
+{% endblock %}

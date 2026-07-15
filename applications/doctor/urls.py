@@ -18,6 +18,47 @@ from applications.doctor.views.detalle_atencion_views import (
 )
 from applications.doctor.views.cita import CitaMedicaListView, CitaMedicaCreateView
 
+from django.urls import path
+
+from applications.doctor.views.atencion_medica import AtencionListView, AtencionCreateView, AtencionUpdateView, \
+    AtencionDeleteView
+from applications.doctor.views.pago import PagoListView, PagoCreateView, PagoDeleteView, PagoUpdateView
+from applications.doctor.views.detalles_pago import DetallePagoCreateView, DetallePagoUpdateView, DetallePagoDetailView
+from applications.doctor.views.servicios_adicionales import ServiciosAdicionalesListView, ServiciosAdicionalesCreateView, ServiciosAdicionalesUpdateView, ServiciosAdicionalesDeleteView
+from applications.doctor.views.paypal import pago_paypal, pago_cancelado, pago_exitoso
+from applications.doctor.views.calendario import calendario
+
+from applications.doctor.views.horario import HorarioAtencionCreateView, HorarioAtencionDeleteView, HorarioAtencionListView, HorarioAtencionUpdateView
+from applications.doctor.views import cita
+from applications.doctor.views.atencion import ver_detalle_atencion
+from applications.doctor.views.receta import receta_imprimir
+from applications.doctor.views.detalle_atencion_views import (
+    DetalleAtencionListView, DetalleAtencionCreateView, DetalleAtencionUpdateView, DetalleAtencionDeleteView,
+    guardar_detalle_atencion  # Import the view here
+)
+from applications.doctor.views.cita import CitaMedicaListView, CitaMedicaCreateView
+
+
+from django.urls import path
+
+from applications.doctor.views.atencion_medica import AtencionListView, AtencionCreateView, AtencionUpdateView, \
+    AtencionDeleteView
+from applications.doctor.views.pago import PagoListView, PagoCreateView, PagoDeleteView, PagoUpdateView
+from applications.doctor.views.detalles_pago import DetallePagoCreateView, DetallePagoUpdateView, DetallePagoDetailView
+from applications.doctor.views.servicios_adicionales import ServiciosAdicionalesListView, ServiciosAdicionalesCreateView, ServiciosAdicionalesUpdateView, ServiciosAdicionalesDeleteView
+from applications.doctor.views.paypal import pago_paypal, pago_cancelado, pago_exitoso
+from applications.doctor.views.calendario import calendario
+
+from applications.doctor.views.horario import HorarioAtencionCreateView, HorarioAtencionDeleteView, HorarioAtencionListView, HorarioAtencionUpdateView
+from applications.doctor.views import cita
+from applications.doctor.views.atencion import ver_detalle_atencion
+from applications.doctor.views.receta import receta_imprimir
+from applications.doctor.views.detalle_atencion_views import (
+    DetalleAtencionListView, DetalleAtencionCreateView, DetalleAtencionUpdateView, DetalleAtencionDeleteView,
+    guardar_detalle_atencion  # Import the view here
+)
+from applications.doctor.views.cita import CitaMedicaListView, CitaMedicaCreateView
+
 
 app_name='doctor' # define un espacio de nombre para la aplicacion
 urlpatterns = [
@@ -67,6 +108,7 @@ urlpatterns = [
     path('detalle_atencion_create/', DetalleAtencionCreateView.as_view(), name="detalle_atencion_create"),
     path('detalle_atencion_update/<int:pk>/', DetalleAtencionUpdateView.as_view(), name="detalle_atencion_update"),
     path('detalle_atencion_delete/<int:pk>/', DetalleAtencionDeleteView.as_view(), name="detalle_atencion_delete"),
-    path('cita_medica_list/', CitaMedicaListView.as_view(), name="cita_medica_list"),
-    path('cita_medica_create/', CitaMedicaCreateView.as_view(), name="cita_medica_create")
+    path('citas/', CitaMedicaListView.as_view(), name="cita_list"),
+    path('cita_medica_create/', CitaMedicaCreateView.as_view(), name="cita_create"),
+    
 ]
